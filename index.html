@@ -376,6 +376,16 @@ function showTab(name){
   if(name==='market') loadMarket();
 }
 
+// 평가금액 0원 코인 접기/펼치기 토글 상태
+let zeroExpanded=false;
+function toggleZero(){
+  zeroExpanded=!zeroExpanded;
+  const w=document.getElementById('zero-wrap');
+  const b=document.querySelector('.zero-toggle');
+  if(w) w.style.display=zeroExpanded?'block':'none';
+  if(b) b.classList.toggle('open',zeroExpanded);
+}
+
 async function loadAll(){
   try{
     const d=await fetchJSON('/api/balance');
